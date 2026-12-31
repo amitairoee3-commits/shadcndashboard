@@ -1,27 +1,26 @@
 
 
-import { motion, useInView, Variants } from 'framer-motion';
-import { useRef } from 'react';
+import { motion, useReducedMotion, Variants } from 'framer-motion';
 import type { ReactNode } from 'react';
 
 // ====== Motion Variants ======
 
 const wrapperVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.98 },
-  show: { opacity: 1, scale: 1 },
+  hidden: { opacity: 1, y: 4 },
+  show: { opacity: 1, y: 0 },
 };
 
 const tableBodyVariants: Variants = {
   hidden: {},
   show: {
     transition: {
-      staggerChildren: 0.25,
+      staggerChildren: 0.03,
     },
   },
 };
 
 const tableRowVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 1, y: 6 },
   visible: { opacity: 1, y: 0 },
 };
 
@@ -33,12 +32,14 @@ interface AnimatedTableWrapperProps {
 }
 
 const AnimatedTableWrapper = ({ children, className }: AnimatedTableWrapperProps) => {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <motion.div
       variants={wrapperVariants}
-      initial="hidden"
+      initial={prefersReducedMotion ? false : 'hidden'}
       animate="show"
-      transition={{ duration: 0.4, ease: 'easeOut' }}
+      transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: 'easeOut' }}
       className={className}
     >
       {children}
@@ -75,22 +76,17 @@ interface AnimatedTableRowProps {
 }
 
 const AnimatedTableRow = ({ children, className, index }: AnimatedTableRowProps) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, {
-    once: true,
-    margin: '0px 0px -10% 0px', // Trigger slightly before fully in view
-  });
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <motion.tr
-      ref={ref}
       variants={tableRowVariants}
-      initial="hidden"
-      animate={isInView ? 'visible' : 'hidden'}
+      initial={prefersReducedMotion ? false : 'hidden'}
+      animate="visible"
       transition={{
-        duration: 0.5,
+        duration: prefersReducedMotion ? 0 : 0.2,
         ease: 'easeOut',
-        delay: index * 0.25,
+        delay: prefersReducedMotion ? 0 : Math.min(index * 0.03, 0.18),
       }}
       className={className}
     >

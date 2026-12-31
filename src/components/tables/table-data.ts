@@ -52,7 +52,7 @@ const PerformersData = [
         project: "Flexy Admin",
         priority: "Medium",
         color: "chart-4",
-        bgcolor: "bg-chart-4/10! text-chart-4!",
+        bgcolor: "bg-amber-500/15! text-amber-900! dark:bg-amber-500/15! dark:text-amber-300!",
         budget: "24.5k",
     },
     {
@@ -63,7 +63,7 @@ const PerformersData = [
         project: "Material Pro",
         priority: "High",
         color: "chart-1",
-        bgcolor: "bg-chart-1/10! text-chart-1!",
+        bgcolor: "bg-orange-500/10! text-orange-800! dark:bg-orange-500/15! dark:text-orange-300!",
         budget: "12.8k",
     },
     {
@@ -74,7 +74,7 @@ const PerformersData = [
         project: "Xtreme Admin",
         priority: "Low",
         color: "chart-2",
-        bgcolor: "bg-chart-2/10! text-chart-2!",
+        bgcolor: "bg-teal-500/10! text-teal-800! dark:bg-teal-500/15! dark:text-teal-300!",
         budget: "4.8k",
     },
     {
@@ -85,7 +85,7 @@ const PerformersData = [
         project: "Helping Hands WP Theme",
         priority: "High",
         color: "destructive",
-        bgcolor: "bg-destructive/10! text-destructive!",
+        bgcolor: "bg-destructive/10! text-destructive! dark:bg-destructive/20! dark:text-red-300!",
         budget: "9.3k",
     },
 ];

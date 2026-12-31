@@ -20,17 +20,20 @@ export default function UpdateBanner() {
             </p>
           </div>
           <p className="text-sm font-normal">
-            Sales revenue increased <span className="text-emerald-600">40%</span> in 1 week
+            Sales revenue increased <span className="text-emerald-700 dark:text-emerald-400 font-medium">40%</span> in 1 week
           </p>
         </div>
-        <Link to={'#'}>
-          <Button variant={'outline'} className="flex gap-1.5 px-4 py-2 h-auto rounded-md cursor-pointer">
-            See Statistics
-            <span>
-              <ArrowRight width={18} height={18} />
-            </span>
-          </Button>
-        </Link>
+        <Button
+          variant="outline"
+          nativeButton={false}
+          render={<Link to="#" />}
+          className="flex gap-1.5 px-4 py-2 h-auto rounded-md cursor-pointer"
+        >
+          See Statistics
+          <span aria-hidden="true">
+            <ArrowRight width={18} height={18} />
+          </span>
+        </Button>
       </CardContent>
     </DashboardCard>
   );

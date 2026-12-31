@@ -48,41 +48,45 @@ const TicketFilter = () => {
   return (
     <>
       <div className="grid grid-cols-12 gap-6">
-        <div className="lg:col-span-3 md:col-span-6  col-span-12">
-          <div
-            className="p-8 bg-primary/5 border border-primary/20 text-center rounded-lg cursor-pointer"
+        <div className="lg:col-span-3 md:col-span-6 col-span-12">
+          <button
+            type="button"
+            className="w-full p-8 bg-primary/5 border border-primary/20 text-center rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             onClick={() => setFilter("total_tickets")}
           >
-            <h3 className="text-2xl">{tickets.length}</h3>
-            <h6 className="text-base ">Total Tickets</h6>
-          </div>
+            <span className="block text-2xl font-semibold">{tickets.length}</span>
+            <span className="block text-base font-semibold">Total Tickets</span>
+          </button>
         </div>
-        <div className="lg:col-span-3 md:col-span-6  col-span-12">
-          <div
-            className="p-8 bg-chart-4/12 border border-chart-4/20 text-center rounded-lg cursor-pointer"
+        <div className="lg:col-span-3 md:col-span-6 col-span-12">
+          <button
+            type="button"
+            className="w-full p-8 bg-chart-4/12 border border-chart-4/20 text-center rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             onClick={() => setFilter("Pending")}
           >
-            <h3 className=" text-2xl">{pendingC}</h3>
-            <h6 className="text-base ">Pending Tickets</h6>
-          </div>
+            <span className="block text-2xl font-semibold">{pendingC}</span>
+            <span className="block text-base font-semibold">Pending Tickets</span>
+          </button>
         </div>
-        <div className="lg:col-span-3 md:col-span-6  col-span-12">
-          <div
-            className="p-8 bg-chart-2/12 border border-chart-2/20 text-center rounded-lg cursor-pointer"
+        <div className="lg:col-span-3 md:col-span-6 col-span-12">
+          <button
+            type="button"
+            className="w-full p-8 bg-chart-2/12 border border-chart-2/20 text-center rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             onClick={() => setFilter("Open")}
           >
-            <h3 className=" text-2xl">{openC}</h3>
-            <h6 className="text-base ">Open Tickets</h6>
-          </div>
+            <span className="block text-2xl font-semibold">{openC}</span>
+            <span className="block text-base font-semibold">Open Tickets</span>
+          </button>
         </div>
-        <div className="lg:col-span-3 md:col-span-6  col-span-12">
-          <div
-            className="p-8 bg-destructive/12 border border-destructive/20 text-center rounded-lg cursor-pointer"
+        <div className="lg:col-span-3 md:col-span-6 col-span-12">
+          <button
+            type="button"
+            className="w-full p-8 bg-destructive/12 border border-destructive/20 text-center rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             onClick={() => setFilter("Closed")}
           >
-            <h3 className="text-2xl">{closeC}</h3>
-            <h6 className="text-base ">Closed Tickets</h6>
-          </div>
+            <span className="block text-2xl font-semibold">{closeC}</span>
+            <span className="block text-base font-semibold">Closed Tickets</span>
+          </button>
         </div>
       </div>
     </>

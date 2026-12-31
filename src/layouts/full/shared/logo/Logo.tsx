@@ -5,16 +5,13 @@ import { SidebarMenuButton } from 'src/components/ui/sidebar'
 
 const Logo = () => {
     return (
-        <Link to={'/'}>
-
-
-            <SidebarMenuButton
-                size="lg"
-                className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
-            >
-                <img src={LogoIcon} alt="logo" />
-            </SidebarMenuButton>
-        </Link>
+        <SidebarMenuButton
+            size="lg"
+            render={<Link to="/" aria-label="Shadcn Dashboard Home" />}
+            className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+        >
+            <img src={LogoIcon} alt="Shadcn Dashboard logo" />
+        </SidebarMenuButton>
     )
 }
 

@@ -35,9 +35,9 @@ const SidebarLayout = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
             <SidebarContent>
                 <SimpleBar style={{ height: "100%" }} >
                     <SidebarGroup className="flex items-center justify-center group-data-[state=collapsed]:px-2 px-3 py-4">
-                        <div className="px-0 group-data-[state=collapsed]:px-0 w-full flex flex-col gap-4">
+                        <nav aria-label="Primary navigation" className="px-0 group-data-[state=collapsed]:px-0 w-full flex flex-col gap-4">
                             <NavCollapse menu={sidebaritems} className="text-sm" />
-                        </div>
+                        </nav>
                     </SidebarGroup>
                 </SimpleBar>
             </SidebarContent>

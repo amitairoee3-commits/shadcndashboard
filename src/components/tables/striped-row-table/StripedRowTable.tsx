@@ -29,7 +29,7 @@ function StripedRowTable() {
     <Card>
       <CardHeader>
         <CardTitle>
-Striped-Row Table
+          <h2 className='text-base font-medium'>Striped-Row Table</h2>
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -54,13 +54,13 @@ Striped-Row Table
                           <div className='flex gap-3 items-center'>
                             <img
                               src={item.profileImg}
-                              alt='profile'
+                              alt={item.username}
                               width={40}
                               height={40}
                               className='h-10 w-10 rounded-full'
                             />
                             <div>
-                              <h6 className='text-sm font-semibold mb-1'>{item.username}</h6>
+                              <p className='text-sm font-semibold mb-1'>{item.username}</p>
                               <p className='text-xs text-muted-foreground font-medium'>{item.designation}</p>
                             </div>
                           </div>
@@ -78,15 +78,18 @@ Striped-Row Table
 
                         <TableCell>
                           <DropdownMenu>
-                            <DropdownMenuTrigger>
+                            <DropdownMenuTrigger
+                              aria-label={`Actions for ${item.username}`}
+                              className='rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
+                            >
                               <span className='h-9 w-9 flex justify-center items-center rounded-full hover:bg-lightprimary hover:text-primary cursor-pointer'>
-                                <EllipsisVertical size={22} />
+                                <EllipsisVertical size={22} aria-hidden='true' />
                               </span>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align='end' className='w-40'>
                               {tableActionData.map((action, idx) => (
                                 <DropdownMenuItem key={idx} className='flex gap-3 items-center'>
-                                  <Icon icon={action.icon} height={18} />
+                                  <Icon icon={action.icon} height={18} aria-hidden='true' />
                                   <span>{action.listtitle}</span>
                                 </DropdownMenuItem>
                               ))}

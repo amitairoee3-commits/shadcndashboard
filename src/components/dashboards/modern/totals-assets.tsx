@@ -48,10 +48,10 @@ function AssetCard({ title, value, icon: Icon }: AssetCardProps) {
   return (
     <div className='flex flex-col justify-between p-6 bg-background'>
       <div className='border border-border rounded-md p-2 w-fit'>
-        <Icon width={16} height={16} />
+        <Icon width={16} height={16} aria-hidden="true" />
       </div>
       <div>
-        <h6 className='text-2xl font-semibold'>{value}</h6>
+        <p className='text-2xl font-semibold'>{value}</p>
         <p className='text-sm font-normal'>{title}</p>
       </div>
     </div>
@@ -62,9 +62,11 @@ export default function TotalAssets() {
   return (
     <DashboardCard className="flex flex-col gap-0! pb-0!">
       <CardHeader className="border-b border-border">
-        <CardTitle className="flex items-center gap-2">
-          <Box size={16} className="text-muted-foreground" />
-          Total Assets
+        <CardTitle>
+          <h2 className="flex items-center gap-2 text-base font-medium">
+            <Box size={16} className="text-muted-foreground" aria-hidden="true" />
+            Total Assets
+          </h2>
         </CardTitle>
       </CardHeader>
       <CardContent className='h-full! px-0!'>

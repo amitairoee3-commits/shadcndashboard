@@ -22,6 +22,7 @@ interface PlaceholdersInputProps {
   placeholders: string[]
   disabled?: boolean
   className?: string
+  ariaLabel?: string
 }
 
 interface PixelData {
@@ -36,7 +37,7 @@ const PlaceholdersInput = forwardRef<
   PlaceholdersInputProps
 >(
   (
-    { value, onChange, onSubmit, placeholders, onBlur, disabled, className },
+    { value, onChange, onSubmit, placeholders, onBlur, disabled, className, ariaLabel },
     ref
   ) => {
     const [currentPlaceholder, setCurrentPlaceholder] = useState(0)
@@ -167,6 +168,7 @@ const PlaceholdersInput = forwardRef<
         className={cn('relative flex w-full items-center transition')}>
         <canvas
           ref={canvasRef}
+          aria-hidden='true'
           className={cn(
             'absolute left-2 top-[20%] origin-top-left scale-50 pr-20 invert dark:invert-0 pointer-events-none',
             animating ? 'opacity-100' : 'opacity-0'
@@ -175,6 +177,7 @@ const PlaceholdersInput = forwardRef<
 
         <Input
           ref={inputRef}
+          aria-label={ariaLabel || placeholders[0] || 'Search'}
           value={value}
           onChange={(e) => {
             if (!animating) onChange(e.target.value)
@@ -186,13 +189,15 @@ const PlaceholdersInput = forwardRef<
           type='text'
           disabled={disabled}
           className={cn(
-            'w-full bg-transparent text-sm text-black pl-10 focus:outline-none dark:text-white sm:text-base',
+            'w-full bg-transparent text-sm text-black pl-10 dark:text-white sm:text-base',
             animating && 'text-transparent',
             className
           )}
         />
 
-        <div className='pointer-events-none absolute inset-0 flex items-center rounded-full'>
+        <div
+          aria-hidden='true'
+          className='pointer-events-none absolute inset-0 flex items-center rounded-full'>
           <AnimatePresence mode='wait'>
             {!value && (
               <motion.p
@@ -202,7 +207,7 @@ const PlaceholdersInput = forwardRef<
                 exit={{ y: -15, opacity: 0 }}
                 transition={{ duration: 0.3, ease: 'linear' }}
                 className={cn(
-                  'w-[calc(100%-2rem)] truncate text-sm pl-10 py-2 text-neutral-500 sm:text-sm dark:text-zinc-500',
+                  'w-[calc(100%-2rem)] truncate text-sm pl-10 py-2 text-muted-foreground sm:text-sm',
                   className
                 )}>
                 {placeholders[currentPlaceholder]}

@@ -147,9 +147,11 @@ export default function TotalSales() {
     <DashboardCard className="flex flex-col gap-0!">
       {/* Header */}
       <CardHeader className="border-b border-border">
-        <CardTitle className="flex items-center gap-2">
-          <TrendingUp size={16} className="text-muted-foreground" />
-          Sales Overview
+        <CardTitle>
+          <h2 className="flex items-center gap-2 text-base font-medium">
+            <TrendingUp size={16} className="text-muted-foreground" aria-hidden="true" />
+            Sales Overview
+          </h2>
         </CardTitle>
       </CardHeader>
 
@@ -162,13 +164,16 @@ export default function TotalSales() {
               <span className="text-2xl font-semibold tracking-[-0.3px] text-foreground leading-8">
                 $12,450.00
               </span>
-              <span className="text-sm font-medium text-chart-2">+22%</span>
+              <span className="text-sm font-medium text-teal-700 dark:text-teal-400">+22%</span>
               <span className="text-sm font-normal text-muted-foreground">vs last month</span>
             </div>
           </div>
 
           <Select value={period} onValueChange={(v) => v && setPeriod(v)}>
-            <SelectTrigger className="h-auto! w-fit text-sm font-medium text-foreground border-border shadow-[0px_1px_2px_rgba(0,0,0,0.05)] cursor-pointer gap-1.5 px-3">
+            <SelectTrigger
+              aria-label="Select sales chart timeframe"
+              className="h-auto! w-fit text-sm font-medium text-foreground border-border shadow-[0px_1px_2px_rgba(0,0,0,0.05)] cursor-pointer gap-1.5 px-3"
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

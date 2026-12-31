@@ -78,15 +78,22 @@ const UserProfile = () => {
 
   const socialLinks = [
     {
+      label: 'Facebook profile',
       href: 'https://www.facebook.com/wrappixel',
       icon: 'streamline-logos:facebook-logo-2-solid',
     },
     {
+      label: 'X (Twitter) profile',
       href: 'https://x.com/shadcndashboard',
       icon: 'streamline-logos:x-twitter-logo-solid',
     },
-    { href: 'https://github.com/shadcndashboard', icon: 'ion:logo-github' },
     {
+      label: 'GitHub profile',
+      href: 'https://github.com/shadcndashboard',
+      icon: 'ion:logo-github',
+    },
+    {
+      label: 'Dribbble profile',
       href: 'https://dribbble.com/wrappixel',
       icon: 'streamline-flex:dribble-logo-remix',
     },
@@ -102,7 +109,7 @@ const UserProfile = () => {
             <div>
               <img
                 src={avatar}
-                alt='image'
+                alt={`${personal.firstName} ${personal.lastName}`}
                 width={80}
                 height={80}
                 className='rounded-full'
@@ -110,9 +117,9 @@ const UserProfile = () => {
             </div>
             <div className='flex flex-wrap gap-4 justify-center sm:justify-between items-center w-full'>
               <div className='flex flex-col sm:text-left text-center gap-1.5'>
-                <h5 className='card-title'>
+                <h2 className='card-title'>
                   {personal.firstName} {personal.lastName}
-                </h5>
+                </h2>
                 <div className='flex flex-wrap items-center gap-1 md:gap-3'>
                   <p className='text-sm text-gray-500 dark:text-gray-400'>
                     {personal.position}
@@ -129,8 +136,10 @@ const UserProfile = () => {
                     key={index}
                     to={item.href}
                     target='_blank'
-                    className='flex h-11 w-11 items-center justify-center gap-2 rounded-full shadow-md border border-border hover:bg-gray-50 dark:hover:bg-white/[0.03] dark:hover:text-gray-200'>
-                    <Icon icon={item.icon} width='20' height='20' />
+                    rel='noopener noreferrer'
+                    aria-label={`${item.label} (opens in a new tab)`}
+                    className='flex h-11 w-11 items-center justify-center gap-2 rounded-full shadow-md border border-border hover:bg-gray-50 dark:hover:bg-white/[0.03] dark:hover:text-gray-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'>
+                    <Icon icon={item.icon} width='20' height='20' aria-hidden='true' />
                   </Link>
                 ))}
               </div>
@@ -140,26 +149,26 @@ const UserProfile = () => {
 
         <div className='grid grid-cols-1 xl:grid-cols-2 gap-px'>
           <div className='space-y-6 bg-background md:p-6 p-4 relative w-full break-words'>
-            <h5 className='card-title'>Personal Information</h5>
+            <h2 className='card-title'>Personal Information</h2>
             <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-7 2xl:gap-x-32'>
               <div>
-                <p className='text-xs text-gray-500'>First Name</p>
+                <p className='text-xs text-muted-foreground'>First Name</p>
                 <p>{personal.firstName}</p>
               </div>
               <div>
-                <p className='text-xs text-gray-500'>Last Name</p>
+                <p className='text-xs text-muted-foreground'>Last Name</p>
                 <p>{personal.lastName}</p>
               </div>
               <div>
-                <p className='text-xs text-gray-500'>Email</p>
+                <p className='text-xs text-muted-foreground'>Email</p>
                 <p>{personal.email}</p>
               </div>
               <div>
-                <p className='text-xs text-gray-500'>Phone</p>
+                <p className='text-xs text-muted-foreground'>Phone</p>
                 <p>{personal.phone}</p>
               </div>
               <div>
-                <p className='text-xs text-gray-500'>Position</p>
+                <p className='text-xs text-muted-foreground'>Position</p>
                 <p>{personal.position}</p>
               </div>
             </div>
@@ -170,32 +179,32 @@ const UserProfile = () => {
                   setOpenModal(true)
                 }}
                 className='flex items-center gap-1.5 rounded-md'>
-                <Icon icon='ic:outline-edit' width='18' height='18' /> Edit
+                <Icon icon='ic:outline-edit' width='18' height='18' aria-hidden='true' /> Edit
               </Button>
             </div>
           </div>
 
           <div className='space-y-6 bg-background md:p-6 p-4 relative w-full break-words'>
-            <h5 className='card-title'>Address Details</h5>
+            <h2 className='card-title'>Address Details</h2>
             <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-7 2xl:gap-x-32'>
               <div>
-                <p className='text-xs text-gray-500'>Location</p>
+                <p className='text-xs text-muted-foreground'>Location</p>
                 <p>{address.location}</p>
               </div>
               <div>
-                <p className='text-xs text-gray-500'>Province / State</p>
+                <p className='text-xs text-muted-foreground'>Province / State</p>
                 <p>{address.state}</p>
               </div>
               <div>
-                <p className='text-xs text-gray-500'>PIN Code</p>
+                <p className='text-xs text-muted-foreground'>PIN Code</p>
                 <p>{address.pin}</p>
               </div>
               <div>
-                <p className='text-xs text-gray-500'>ZIP</p>
+                <p className='text-xs text-muted-foreground'>ZIP</p>
                 <p>{address.zip}</p>
               </div>
               <div>
-                <p className='text-xs text-gray-500'>Federal Tax No.</p>
+                <p className='text-xs text-muted-foreground'>Federal Tax No.</p>
                 <p>{address.taxNo}</p>
               </div>
             </div>
@@ -206,7 +215,7 @@ const UserProfile = () => {
                   setOpenModal(true)
                 }}
                 className='flex items-center gap-1.5 rounded-md'>
-                <Icon icon='ic:outline-edit' width='18' height='18' /> Edit
+                <Icon icon='ic:outline-edit' width='18' height='18' aria-hidden='true' /> Edit
               </Button>
             </div>
           </div>
