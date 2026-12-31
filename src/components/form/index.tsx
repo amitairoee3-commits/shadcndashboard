@@ -54,7 +54,7 @@ const Page = () => {
         <div className='flex flex-col gap-px'>
           {/* Default Inputs */}
           <div className='md:p-6 p-4 bg-background'>
-            <h5 className='card-title'>Default Inputs</h5>
+            <h2 className='card-title'>Default Inputs</h2>
             <div className='mt-6 flex flex-col gap-6'>
               {/* Basic Input */}
               <div>
@@ -76,9 +76,14 @@ const Page = () => {
 
               {/* Select */}
               <div>
-                <Label htmlFor='countries'>Select Input</Label>
+                <Label id='countries-label' htmlFor='countries'>Select Input</Label>
                 <Select>
-                  <SelectTrigger className='mt-2 w-full'>
+                  <SelectTrigger
+                    id='countries'
+                    aria-labelledby='countries-label'
+                    aria-label='Select country'
+                    className='mt-2 w-full'
+                  >
                     <SelectValue placeholder='Select an option' />
                   </SelectTrigger>
                   <SelectContent>
@@ -108,18 +113,21 @@ const Page = () => {
                   Date of birth
                 </Label>
                 <Popover open={open} onOpenChange={setOpen}>
-                  <PopoverTrigger>
-                    <Button
-                      variant='outline'
-                      id='date'
-                      className='w-full justify-between font-normal hover:bg-transparent focus:border-primary'>
-                      {date ? date.toLocaleDateString() : 'Select date'}
-                      <Icon
-                        icon='solar:calendar-minimalistic-linear'
-                        width={18}
-                        height={18}
+                  <PopoverTrigger
+                    render={
+                      <Button
+                        variant='outline'
+                        id='date'
+                        className='w-full justify-between font-normal hover:bg-transparent focus:border-primary'
                       />
-                    </Button>
+                    }>
+                    {date ? date.toLocaleDateString() : 'Select date'}
+                    <Icon
+                      icon='solar:calendar-minimalistic-linear'
+                      width={18}
+                      height={18}
+                      aria-hidden='true'
+                    />
                   </PopoverTrigger>
                   <PopoverContent
                     className='w-auto overflow-hidden p-0'
@@ -155,6 +163,7 @@ const Page = () => {
                     icon='solar:clock-circle-linear'
                     width='18'
                     height='18'
+                    aria-hidden='true'
                     className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none'
                   />
                 </div>
@@ -168,6 +177,7 @@ const Page = () => {
                     icon='uim:master-card'
                     width='20'
                     height='20'
+                    aria-hidden='true'
                     className='absolute left-3 top-1/2 -translate-y-1/2 text-gray-500'
                   />
                   <Input
@@ -183,7 +193,7 @@ const Page = () => {
 
           {/* Textarea */}
           <div className='bg-background md:p-6 p-4 gap-px'>
-            <h5 className='card-title'>Textarea Input</h5>
+            <h2 className='card-title'>Textarea Input</h2>
             <div className='mt-6 flex flex-col gap-6'>
               <div>
                 <Label htmlFor='comment'>Description</Label>
@@ -207,14 +217,14 @@ const Page = () => {
               </div>
 
               <div>
-                <Label htmlFor='error-comment' className='text-red-600'>
+                <Label htmlFor='error-comment' className='text-red-700 dark:text-red-400'>
                   Description
                 </Label>
                 <Textarea
                   id='error-comment'
                   placeholder='Leave a comment...'
                   rows={4}
-                  className='border-red-600 text-red-600 focus-visible:border-red-600 mt-2'
+                  className='border-red-700 text-red-700 dark:border-red-400 dark:text-red-400 focus-visible:border-red-700 mt-2'
                 />
               </div>
             </div>
@@ -222,7 +232,7 @@ const Page = () => {
 
           {/* Input Colors */}
           <div className='bg-background gap-px md:p-6 p-4'>
-            <h5 className='card-title'>Input Colors</h5>
+            <h2 className='card-title'>Input Colors</h2>
             <div className='mt-6 flex flex-col gap-6'>
               <div>
                 <Label htmlFor='warning' className='text-warning'>
@@ -262,17 +272,19 @@ const Page = () => {
         <div className='flex flex-col gap-px'>
           {/* Input Group with Icons */}
           <div className='bg-background md:p-6 p-4'>
-            <h5 className='card-title'>Input Group</h5>
+            <h2 className='card-title'>Input Group</h2>
             <div className='mt-6 flex flex-col gap-6'>
               <div className='relative'>
                 <Icon
                   icon='solar:letter-linear'
                   width={18}
                   height={18}
+                  aria-hidden='true'
                   className='absolute left-3 top-1/2 -translate-y-1/2'
                 />
                 <Input
                   type='email'
+                  aria-label='Email address'
                   placeholder='name@example.com'
                   className='pl-10!'
                 />
@@ -283,9 +295,15 @@ const Page = () => {
                   icon='solar:phone-rounded-linear'
                   width={18}
                   height={18}
+                  aria-hidden='true'
                   className='absolute left-3 top-1/2 -translate-y-1/2'
                 />
-                <Input type='tel' placeholder='+1' className='pl-10!' />
+                <Input
+                  type='tel'
+                  aria-label='Phone number'
+                  placeholder='+1'
+                  className='pl-10!'
+                />
               </div>
 
               <div className='relative'>
@@ -293,10 +311,12 @@ const Page = () => {
                   icon='solar:global-linear'
                   width={18}
                   height={18}
+                  aria-hidden='true'
                   className='absolute left-3 top-1/2 -translate-y-1/2'
                 />
                 <Input
                   type='text'
+                  aria-label='Website domain'
                   placeholder='www.example.com'
                   className='pl-10!'
                 />
@@ -307,10 +327,12 @@ const Page = () => {
                   icon='solar:link-round-angle-linear'
                   width={18}
                   height={18}
+                  aria-hidden='true'
                   className='absolute left-3 top-1/2 -translate-y-1/2'
                 />
                 <Input
                   type='text'
+                  aria-label='Profile link'
                   placeholder='www.tailwind-admin.com'
                   className='pl-10!'
                 />
@@ -326,8 +348,9 @@ const Page = () => {
                     onChange={(e) => setWebsite(e.target.value)}
                   />
                   <button
+                    type='button'
                     onClick={handleCopy}
-                    className='px-3 py-1 text-sm rounded-md border border-ld bg-primary/10 dark:bg-primary/10 text-primary hover:bg-gray-200'>
+                    className='px-3 py-1 text-sm rounded-md border border-ld bg-primary/10 dark:bg-primary/10 text-primary hover:bg-gray-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'>
                     {copied ? 'Copied' : 'Copy'}
                   </button>
                 </div>
@@ -337,69 +360,96 @@ const Page = () => {
 
           {/* File Input */}
           <div className='bg-background md:p-6 p-4'>
-            <h5 className='card-title'>File Input</h5>
-            <Input type='file' className='mt-6' />
+            <h2 className='card-title'>File Input</h2>
+            <Label htmlFor='file-upload' className='sr-only'>
+              Upload file
+            </Label>
+            <Input id='file-upload' type='file' className='mt-6' />
           </div>
 
           {/* Checkbox */}
           <div className='bg-background md:p-6 p-4'>
-            <h5 className='card-title'>Checkbox</h5>
+            <h2 className='card-title'>Checkbox</h2>
             <div className='flex gap-6 mt-6'>
               <div className='flex items-center gap-2'>
-                <Checkbox id='default' />
-                <Label htmlFor='default'>Default</Label>
+                <Checkbox id='checkbox-default' aria-labelledby='checkbox-default-label' />
+                <Label id='checkbox-default-label' htmlFor='checkbox-default'>Default</Label>
               </div>
               <div className='flex items-center gap-2'>
-                <Checkbox id='checked' defaultChecked />
-                <Label htmlFor='checked'>Checked</Label>
+                <Checkbox id='checkbox-checked' defaultChecked aria-labelledby='checkbox-checked-label' />
+                <Label id='checkbox-checked-label' htmlFor='checkbox-checked'>Checked</Label>
               </div>
               <div className='flex items-center gap-2'>
-                <Checkbox id='disabled' disabled />
-                <Label htmlFor='disabled'>Disabled</Label>
+                <Checkbox id='checkbox-disabled' disabled aria-labelledby='checkbox-disabled-label' />
+                <Label id='checkbox-disabled-label' htmlFor='checkbox-disabled'>Disabled</Label>
               </div>
             </div>
           </div>
 
           {/* Radio */}
           <div className='bg-background md:p-6 p-4'>
-            <h5 className='card-title'>Radio Buttons</h5>
-            <RadioGroup defaultValue='default' className='mt-6 flex gap-6'>
+            <h2 className='card-title'>Radio Buttons</h2>
+            <RadioGroup defaultValue='default' aria-label='Radio button options' className='mt-6 flex gap-6'>
               <div className='flex items-center gap-2'>
-                <RadioGroupItem value='default' id='default' />
-                <Label htmlFor='default'>Default</Label>
+                <RadioGroupItem value='default' id='radio-default' />
+                <Label htmlFor='radio-default'>Default</Label>
               </div>
               <div className='flex items-center gap-2'>
-                <RadioGroupItem value='selected' id='selected' />
-                <Label htmlFor='selected'>Selected</Label>
+                <RadioGroupItem value='selected' id='radio-selected' />
+                <Label htmlFor='radio-selected'>Selected</Label>
               </div>
               <div className='flex items-center gap-2'>
-                <RadioGroupItem value='disabled' id='disabled' disabled />
-                <Label htmlFor='disabled'>Disabled</Label>
+                <RadioGroupItem value='disabled' id='radio-disabled' disabled />
+                <Label htmlFor='radio-disabled'>Disabled</Label>
               </div>
             </RadioGroup>
           </div>
 
           {/* Switch */}
           <div className='bg-background md:p-6 p-4 h-full'>
-            <h5 className='card-title'>Toggle Switch</h5>
+            <h2 className='card-title'>Toggle Switch</h2>
             <div className='grid grid-cols-2 sm:grid-cols-3 gap-6 mt-6'>
               <div className='flex items-center gap-2'>
-                <Switch checked={switch1} onCheckedChange={setSwitch1} />
-                <Label>Toggle me</Label>
+                <Switch
+                  id='switch-default'
+                  aria-labelledby='switch-default-label'
+                  checked={switch1}
+                  onCheckedChange={setSwitch1}
+                />
+                <Label id='switch-default-label' htmlFor='switch-default'>Toggle me</Label>
               </div>
               <div className='flex items-center gap-2'>
-                <Switch checked={switch2} onCheckedChange={setSwitch2} />
-                <Label>Toggle me (checked)</Label>
+                <Switch
+                  id='switch-checked'
+                  aria-labelledby='switch-checked-label'
+                  checked={switch2}
+                  onCheckedChange={setSwitch2}
+                />
+                <Label id='switch-checked-label' htmlFor='switch-checked'>Toggle me (checked)</Label>
               </div>
               <div className='flex items-center gap-2'>
-                <Switch disabled />
-                <Label>Disabled</Label>
+                <Switch
+                  id='switch-disabled'
+                  aria-labelledby='switch-disabled-label'
+                  disabled
+                />
+                <Label id='switch-disabled-label' htmlFor='switch-disabled'>Disabled</Label>
               </div>
               <div className='flex items-center gap-2'>
-                <Switch checked disabled />
-                <Label>Disabled (checked)</Label>
+                <Switch
+                  id='switch-disabled-checked'
+                  aria-labelledby='switch-disabled-checked-label'
+                  checked
+                  disabled
+                />
+                <Label id='switch-disabled-checked-label' htmlFor='switch-disabled-checked'>Disabled (checked)</Label>
               </div>
-              <Switch checked={switch3} onCheckedChange={setSwitch3} />
+              <Switch
+                id='switch-standalone'
+                aria-label='Toggle notifications'
+                checked={switch3}
+                onCheckedChange={setSwitch3}
+              />
             </div>
           </div>
         </div>

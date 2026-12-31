@@ -17,10 +17,10 @@ import avatar6 from "@/assets/images/profile/user-6.png"
 type StatusKey = "Processing" | "Delayed" | "Delivered" | "Cancelled";
 
 const statusConfig: Record<StatusKey, { bg: string; text: string }> = {
-  Processing: { bg: "bg-[#f54900]/10", text: "text-[#f54900]" },
-  Delayed: { bg: "bg-[#ec003f]/10", text: "text-[#ec003f]" },
-  Delivered: { bg: "bg-[#009689]/10", text: "text-[#009689]" },
-  Cancelled: { bg: "bg-[#ec003f]/10", text: "text-[#ec003f]" },
+  Processing: { bg: "bg-orange-500/10 dark:bg-orange-500/15", text: "text-orange-800 dark:text-orange-300" },
+  Delayed: { bg: "bg-rose-500/10 dark:bg-rose-500/15", text: "text-rose-800 dark:text-rose-300" },
+  Delivered: { bg: "bg-teal-500/10 dark:bg-teal-500/15", text: "text-teal-800 dark:text-teal-300" },
+  Cancelled: { bg: "bg-rose-500/10 dark:bg-rose-500/15", text: "text-rose-800 dark:text-rose-300" },
 };
 
 const orders: {
@@ -110,11 +110,13 @@ export default function ProjectsOrders() {
     <DashboardCard className="flex flex-col gap-0!">
       {/* Header */}
       <CardHeader className="border-b border-border">
-        <CardTitle className="flex items-center gap-2">
-          <BriefcaseBusiness size={16} className="text-foreground" />
-          <span>
-            Projects & Orders
-          </span>
+        <CardTitle>
+          <h2 className="flex items-center gap-2 text-base font-medium">
+            <BriefcaseBusiness size={16} className="text-foreground" aria-hidden="true" />
+            <span>
+              Projects & Orders
+            </span>
+          </h2>
         </CardTitle>
       </CardHeader>
 
@@ -129,34 +131,36 @@ export default function ProjectsOrders() {
                     <TableHead className="pl-4! px-4 py-3 h-auto text-sm font-normal text-muted-foreground w-[160px]">
                       <div className="flex items-center gap-1.5 whitespace-nowrap">
                         Project
-                        <ArrowDownUp size={14} className="text-muted-foreground shrink-0" />
+                        <ArrowDownUp size={14} className="text-muted-foreground shrink-0" aria-hidden="true" />
                       </div>
                     </TableHead>
                     <TableHead className="px-4 py-3 h-auto text-sm font-normal text-muted-foreground">
                       <div className="flex items-center gap-1.5 whitespace-nowrap">
                         Item
-                        <ArrowDownUp size={14} className="text-muted-foreground shrink-0" />
+                        <ArrowDownUp size={14} className="text-muted-foreground shrink-0" aria-hidden="true" />
                       </div>
                     </TableHead>
                     <TableHead className="px-4 py-3 h-auto text-sm font-normal text-muted-foreground w-[130px]">
                       <div className="flex items-center gap-1.5 whitespace-nowrap">
                         Status
-                        <ArrowDownUp size={14} className="text-muted-foreground shrink-0" />
+                        <ArrowDownUp size={14} className="text-muted-foreground shrink-0" aria-hidden="true" />
                       </div>
                     </TableHead>
                     <TableHead className="px-4 py-3 h-auto text-sm font-normal text-muted-foreground w-[120px]">
                       <div className="flex items-center gap-1.5 whitespace-nowrap">
                         Price
-                        <ArrowDownUp size={14} className="text-muted-foreground shrink-0" />
+                        <ArrowDownUp size={14} className="text-muted-foreground shrink-0" aria-hidden="true" />
                       </div>
                     </TableHead>
                     <TableHead className="px-4 py-3 h-auto text-sm font-normal text-muted-foreground w-[130px]">
                       <div className="flex items-center gap-1.5 whitespace-nowrap">
                         Deadline
-                        <ArrowDownUp size={14} className="text-muted-foreground shrink-0" />
+                        <ArrowDownUp size={14} className="text-muted-foreground shrink-0" aria-hidden="true" />
                       </div>
                     </TableHead>
-                    <TableHead className="pr-4! px-2 py-3 h-auto w-[48px]" />
+                    <TableHead className="pr-4! px-2 py-3 h-auto w-[48px]">
+                      <span className="sr-only">Actions</span>
+                    </TableHead>
                   </TableRow>
                 </TableHeader>
 
@@ -229,9 +233,9 @@ export default function ProjectsOrders() {
                           <Button
                             variant="ghost"
                             className="p-2 rounded-lg hover:bg-muted/50 transition-colors cursor-pointer"
-                            aria-label="More options"
+                            aria-label={`More options for ${order.project} (${order.id})`}
                           >
-                            <Ellipsis size={16} className="text-foreground" />
+                            <Ellipsis size={16} className="text-foreground" aria-hidden="true" />
                           </Button>
                         </TableCell>
                       </TableRow>

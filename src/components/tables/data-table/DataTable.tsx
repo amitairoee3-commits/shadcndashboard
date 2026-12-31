@@ -41,15 +41,23 @@ import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 const badgeColors = [
-  'bg-blue-100 text-blue-700',
-  'bg-green-100 text-green-700',
-  'bg-yellow-100 text-yellow-700',
-  'bg-purple-100 text-purple-700',
-  'bg-pink-100 text-pink-700',
-  'bg-indigo-100 text-indigo-700',
-  'bg-teal-100 text-teal-700',
-  'bg-orange-100 text-orange-700',
+  'bg-blue-100 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300',
+  'bg-green-100 text-green-800 dark:bg-green-500/15 dark:text-green-300',
+  'bg-yellow-100 text-yellow-900 dark:bg-yellow-500/15 dark:text-yellow-300',
+  'bg-purple-100 text-purple-800 dark:bg-purple-500/15 dark:text-purple-300',
+  'bg-pink-100 text-pink-800 dark:bg-pink-500/15 dark:text-pink-300',
+  'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300',
+  'bg-teal-100 text-teal-800 dark:bg-teal-500/15 dark:text-teal-300',
+  'bg-orange-100 text-orange-800 dark:bg-orange-500/15 dark:text-orange-300',
 ]
+
+const statusColorClasses: Record<string, string> = {
+  'chart-1': 'bg-orange-500/10! text-orange-800! dark:bg-orange-500/15! dark:text-orange-300!',
+  'chart-2': 'bg-teal-500/10! text-teal-800! dark:bg-teal-500/15! dark:text-teal-300!',
+  'chart-3': 'bg-cyan-500/10! text-cyan-800! dark:bg-cyan-500/15! dark:text-cyan-300!',
+  'chart-4': 'bg-amber-500/15! text-amber-900! dark:bg-amber-500/15! dark:text-amber-300!',
+  destructive: 'bg-destructive/10! text-destructive! dark:bg-destructive/20! dark:text-red-300!',
+}
 
 export function getColorForValue(value: string) {
   const index =
@@ -113,14 +121,10 @@ const DataTable = <T extends Record<string, unknown>>({
           ].some((key) => col.toLowerCase().includes(key))
         ) {
           const rowStatusColor = (info.row.original as Record<string, unknown>).statuscolor as string | undefined
-          if (rowStatusColor) {
+          if (rowStatusColor && statusColorClasses[rowStatusColor]) {
             return (
               <Badge
-                className='px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap'
-                style={{
-                  backgroundColor: `color-mix(in oklch, var(--color-${rowStatusColor}) 15%, transparent)`,
-                  color: `var(--color-${rowStatusColor})`,
-                }}>
+                className={`px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap ${statusColorClasses[rowStatusColor]}`}>
                 {renderValue(value)}
               </Badge>
             )
@@ -338,16 +342,20 @@ const DataTable = <T extends Record<string, unknown>>({
       id: 'action',
       header: 'Action',
       enableSorting: false,
-      cell: () => {
+      cell: ({ row }) => {
+        const record = row.original as Record<string, unknown>
+        const rowLabel = String(record.name ?? record.title ?? `row ${row.index + 1}`)
         return (
           <div className='flex items-center gap-2'>
             <Button
+              aria-label={`Edit ${rowLabel}`}
               className='bg-muted! rounded-md'>
-              <Pencil className='size-4 text-primary' />
+              <Pencil className='size-4 text-primary' aria-hidden='true' />
             </Button>
             <Button
+              aria-label={`Delete ${rowLabel}`}
               className='bg-destructive/10! rounded-md'>
-              <Trash2 className='size-4 text-destructive' />
+              <Trash2 className='size-4 text-destructive' aria-hidden='true' />
             </Button>
           </div>
         )
@@ -412,13 +420,12 @@ const DataTable = <T extends Record<string, unknown>>({
             <CardHeader className='pb-4'>
               <div className='pt-0 flex items-center justify-between flex-wrap gap-4'>
                 <CardTitle>
-                  <h3 className='text-xl font-semibold'></h3>
-                    Employee Data Table
-                  
+                  <h2 className='text-base font-medium'>Employee Data Table</h2>
                 </CardTitle>
                 <div className='flex items-center gap-2 flex-wrap'>
                   <Input
                     type='text'
+                    aria-label='Search employee table'
                     className='max-w-96 lg:min-w-96 min-w-full placeholder:text-gray-400 dark:placeholder:text-white/20'
                     value={globalFilter ?? ''}
                     onChange={(e) => setGlobalFilter(e.target.value)}
@@ -426,11 +433,13 @@ const DataTable = <T extends Record<string, unknown>>({
                   />
                   <Button
                     onClick={handleDownload}
+                    aria-label='Download table as CSV'
                     className='p-2 px-4 rounded-md '>
                     <Icon
                       icon='material-symbols:download-rounded'
                       width={24}
                       height={24}
+                      aria-hidden='true'
                     />
                   </Button>
                 </div>
@@ -457,11 +466,11 @@ const DataTable = <T extends Record<string, unknown>>({
                                   header.getContext()
                                 )}
                                 {{
-                                  asc: <ArrowUp className='w-4 h-4 inline' />,
-                                  desc: <ArrowDown className='w-4 h-4 inline' />,
+                                  asc: <ArrowUp className='w-4 h-4 inline' aria-hidden='true' />,
+                                  desc: <ArrowDown className='w-4 h-4 inline' aria-hidden='true' />,
                                 }[header.column.getIsSorted() as string] ??
                                   (header.column.id !== 'action' ? (
-                                    <ChevronsUpDown className='w-2 h-2 inline' />
+                                    <ChevronsUpDown className='w-2 h-2 inline' aria-hidden='true' />
                                   ) : null)}
                               </Button>
                             )}
@@ -526,6 +535,7 @@ const DataTable = <T extends Record<string, unknown>>({
 
               <div className='flex items-center gap-2'>
                 <Label
+                  id='pageSize-label'
                   htmlFor='pageSize'
                   className='mr-0 text-forest-black dark:text-white/90 text-base font-medium whitespace-nowrap min-w-32'>
                   Rows per page:
@@ -533,7 +543,11 @@ const DataTable = <T extends Record<string, unknown>>({
                 <Select
                   value={String(table.getState().pagination.pageSize)}
                   onValueChange={(value) => table.setPageSize(Number(value))}>
-                  <SelectTrigger className='w-18! cursor-pointer'>
+                  <SelectTrigger
+                    id='pageSize'
+                    aria-labelledby='pageSize-label'
+                    aria-label='Rows per page'
+                    className='w-18! cursor-pointer'>
                     <SelectValue placeholder='Page size' />
                   </SelectTrigger>
                   <SelectContent>

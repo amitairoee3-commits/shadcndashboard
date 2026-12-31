@@ -23,7 +23,7 @@ const Header = () => {
   return (
     <>
       <header className={cn(`sticky top-0 z-2 bg-background border-b border-border`)}>
-        <nav>
+        <nav aria-label="Top navigation">
           <div className="mx-auto flex flex-wrap items-center justify-between p-2">
             <div className="flex gap-2 items-center">
               <div className="block lg:hidden">
@@ -33,11 +33,11 @@ const Header = () => {
               <Button
                 variant="ghost"
                 size="icon"
+                aria-label="Toggle sidebar"
                 className="p-2 hover:bg-primary/5 rounded-full transition cursor-pointer"
                 onClick={toggleSidebar}
               >
-                <PanelLeft size={21}
-                />
+                <PanelLeft size={21} aria-hidden="true" />
               </Button>
 
 

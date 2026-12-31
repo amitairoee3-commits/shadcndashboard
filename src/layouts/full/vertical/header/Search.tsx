@@ -54,11 +54,14 @@ function Search() {
   return (
     <div className="relative w-full">
       <div className="flex items-center relative w-xs mx-auto ">
-        <SearchIcon size={16}
+        <SearchIcon
+          size={16}
+          aria-hidden="true"
           className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
         />
         <Input
           placeholder="Search...."
+          aria-label="Search components"
           className="rounded-lg pl-10!"
           required
           value={query}
@@ -79,11 +82,11 @@ function Search() {
                 className="  p-2 mb-1.5 last:mb-0 flex items-center bg-input/30 gap-2 text-sm font-medium rounded-md hover:bg-primary/5 hover:text-primary w-full overflow-hidden"
               >
                 <div className="flex items-center">
-                  <Component width={18} height={18} />
+                  <Component width={18} height={18} aria-hidden="true" />
                   <div className="ps-3">
-                    <h5 className="mb-1 text-sm group-hover/link:text-primary">
+                    <span className="mb-1 block text-sm font-semibold group-hover/link:text-primary">
                       {item.name}
-                    </h5>
+                    </span>
                     <span className="text-xs block  truncate max-w-60">
                       {item.url}
                     </span>
@@ -93,9 +96,9 @@ function Search() {
             ))
           ) : (
             <div className="flex items-center justify-center h-full">
-              <h1 className="text-medium font-medium ">
+              <p className="text-sm font-medium">
                 No Components Found!
-              </h1>
+              </p>
             </div>
           )}
         </SimpleBar>

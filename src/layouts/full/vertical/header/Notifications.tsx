@@ -27,17 +27,21 @@ const Notifications = ({ className }: { className?: string }) => {
     return (
         <div className={cn("", className)}>
             <DropdownMenu>
-                <DropdownMenuTrigger>
+                <DropdownMenuTrigger
+                    aria-label={unreadCount > 0 ? `Notifications (${unreadCount} unread)` : "Notifications"}
+                    className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
                     <div className="relative cursor-pointer">
                         {unreadCount > 0 && (
                             <>
-                                <span className="h-2.5 w-2.5 bg-destructive rounded-full absolute top-1 end-2 text-xs text-center text-white z-1 animate-ping" />
-                                <span className="h-2.5 w-2.5 bg-destructive rounded-full absolute top-1 end-2 text-xs text-center text-white z-1" />
+                                <span aria-hidden="true" className="h-2.5 w-2.5 bg-destructive rounded-full absolute top-1 end-2 text-xs text-center text-white z-1 animate-ping" />
+                                <span aria-hidden="true" className="h-2.5 w-2.5 bg-destructive rounded-full absolute top-1 end-2 text-xs text-center text-white z-1" />
                             </>
                         )}
                         <div className="flex justify-center items-center hover:bg-primary/5 w-10 h-10 rounded-full">
                             <Bell
                                 className="size-5"
+                                aria-hidden="true"
                             />
                         </div>
                     </div>
@@ -96,7 +100,7 @@ const Notifications = ({ className }: { className?: string }) => {
 
                     {/* Footer Button */}
                     <div className="pt-5 px-6">
-                        <Button className="w-full" render={<Link to="#" />}>
+                        <Button className="w-full" nativeButton={false} render={<Link to="#" />}>
                             See All Notifications
                         </Button>
                     </div>

@@ -50,19 +50,21 @@ const LightDark = () => {
       {activeMode === "light" ? (
         <Button
           variant="ghost"
+          aria-label="Switch to dark mode"
           className=" h-10 w-10  hover:bg-primary/5  rounded-full cursor-pointer"
           onClick={toggleTheme}
         >
-          <Moon className="size-5" />
+          <Moon className="size-5" aria-hidden="true" />
         </Button>
       ) : (
         // Dark Mode Button
         <Button
           variant="ghost"
+          aria-label={activeMode === "dark" ? "Switch to light mode" : "Toggle color theme"}
           className=" h-10 w-10  hover:bg-primary/5  rounded-full cursor-pointer"
           onClick={toggleTheme}
         >
-          <Sun className="size-5" />
+          <Sun className="size-5" aria-hidden="true" />
         </Button>
       )}
     </div>

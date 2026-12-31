@@ -84,11 +84,11 @@ const TicketListing = () => {
 
   const ticketBadge = (ticket: TicketType) => {
     return ticket.Status === "Open"
-      ? "bg-chart-2/12! text-chart-2!"
+      ? "bg-teal-500/12! text-teal-800! dark:bg-teal-500/15! dark:text-teal-300!"
       : ticket.Status === "Closed"
-        ? "bg-destructive/12! text-destructive!"
+        ? "bg-destructive/12! text-destructive! dark:bg-destructive/20! dark:text-red-300!"
         : ticket.Status === "Pending"
-          ? "bg-chart-4/12! text-chart-4!"
+          ? "bg-amber-500/15! text-amber-900! dark:bg-amber-500/15! dark:text-amber-300!"
           : ticket.Status === "Moderate"
             ? "bg-primary/5! text-primary!"
             : "bg-primary/5! text-primary! ";
@@ -99,7 +99,7 @@ const TicketListing = () => {
       {visibleTickets.length === 0 ? (
         <div className="px-6 pt-3 flex justify-center ">
           <Alert variant="destructive" className="max-w-sm w-full text-center ">
-            <CircleAlert size={18} />
+            <CircleAlert size={18} aria-hidden="true" />
             <AlertTitle>No Tickets available.</AlertTitle>
           </Alert>
         </div>
@@ -113,10 +113,13 @@ const TicketListing = () => {
               Create Ticket
             </Button>
             <div className="relative sm:max-w-60 max-w-full w-full">
-              <SearchIcon size={16}
+              <SearchIcon
+                size={16}
+                aria-hidden="true"
                 className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground"
               />
               <InputPlaceholderAnimate
+                ariaLabel="Search tickets"
                 value={ticketSearch}
                 onChange={setTicketSearch}
                 placeholders={[
@@ -159,9 +162,9 @@ const TicketListing = () => {
                       {ticket.Id}
                     </TableCell>
                     <TableCell className="max-w-md">
-                      <h6 className="text-base truncate line-clamp-1">
+                      <p className="text-base font-semibold truncate line-clamp-1">
                         {ticket.ticketTitle}
-                      </h6>
+                      </p>
                       <p className="text-sm text-muted-foreground truncate line-clamp-1 text-wrap sm:max-w-56">
                         {ticket.ticketDescription}
                       </p>
@@ -179,7 +182,7 @@ const TicketListing = () => {
                             </AvatarFallback>
                           </Avatar>
                         </div>
-                        <h6 className="text-base"> {ticket.AgentName}</h6>
+                        <p className="text-base font-semibold"> {ticket.AgentName}</p>
                       </div>
                     </TableCell>
                     <TableCell className="whitespace-nowrap">
@@ -195,15 +198,18 @@ const TicketListing = () => {
                     <TableCell className="text-end">
                       <TooltipProvider>
                         <Tooltip>
-                          <TooltipTrigger>
-                            <Button
-                              variant="destructive"
-                              size="icon"
-                              onClick={() => deleteTicket(ticket.Id)}
-                              className="bg-background dark:bg-background"
-                            >
-                              <Trash size="18" />
-                            </Button>
+                          <TooltipTrigger
+                            render={
+                              <Button
+                                variant="destructive"
+                                size="icon"
+                                aria-label={`Delete ticket ${ticket.Id}: ${ticket.ticketTitle}`}
+                                onClick={() => deleteTicket(ticket.Id)}
+                                className="bg-background dark:bg-background"
+                              />
+                            }
+                          >
+                            <Trash size={18} aria-hidden="true" />
                           </TooltipTrigger>
                           <TooltipContent>
                             <p>Delete Ticket</p>

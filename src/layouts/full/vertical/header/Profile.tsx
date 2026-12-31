@@ -24,9 +24,12 @@ export default function ProfileSheet() {
   return (
     <Sheet>
       {/* Trigger Button */}
-      <SheetTrigger className="cursor-pointer hover:bg-primary/5 flex items-center justify-center rounded-full h-10 w-10">
+      <SheetTrigger
+        className="cursor-pointer hover:bg-primary/5 flex items-center justify-center rounded-full h-10 w-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      >
+        <span className="sr-only">Open profile menu</span>
         <Avatar className="h-8 w-8">
-          <AvatarImage src={avatar} alt="profile" />
+          <AvatarImage src={avatar} alt="" />
           <AvatarFallback>CM</AvatarFallback>
         </Avatar>
       </SheetTrigger>
@@ -37,8 +40,11 @@ export default function ProfileSheet() {
         side="right"
         className="border-s-0 w-full sm:max-w-80 max-w-60"
       >
-        <SheetClose className="absolute top-5 end-5 p-2 hover:bg-primary/5 hover:text-primary rounded-full">
-          <Icon icon="tabler:x" width={20} height={20} />
+        <SheetClose
+          aria-label="Close profile menu"
+          className="absolute top-5 end-5 p-2 hover:bg-primary/5 hover:text-primary rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          <Icon icon="tabler:x" width={20} height={20} aria-hidden="true" />
         </SheetClose>
         {/* Top Profile Section */}
         <div className="p-6 py-6">
@@ -46,7 +52,7 @@ export default function ProfileSheet() {
             <Avatar className="h-16 w-16">
               <AvatarImage
                 src={avatar}
-                alt="Profile"
+                alt="Cameron profile avatar"
                 width={30}
                 height={30}
               />
@@ -108,7 +114,7 @@ export default function ProfileSheet() {
               <div>
                 <img
                   src={Buynow}
-                  alt="login-bg"
+                  alt="ShadcnDashboard admin preview"
                 />
               </div>
 
@@ -123,6 +129,7 @@ export default function ProfileSheet() {
 
               <Button
                 variant="secondary"
+                nativeButton={false}
                 render={<Link to="/auth/auth2/login" />}
                 className="text-primary"
               >
